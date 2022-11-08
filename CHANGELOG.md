@@ -1,3 +1,15 @@
+# [5.4.0](https://github.com/ngneat/input-mask/compare/v5.3.0...v5.4.0) (2022-11-08)
+
+
+### Features
+
+* revert "Merge pull request [#88](https://github.com/ngneat/input-mask/issues/88) from ngneat/beta" ([263e374](https://github.com/ngneat/input-mask/commit/263e37408d90bcec6e80be4c6952a9d9ce04d432))
+
+
+### Reverts
+
+* Revert "ci: fix build command" ([fe7f4a9](https://github.com/ngneat/input-mask/commit/fe7f4a9d74de96b73c0a4475856fe7791dcf008b))
+
 # [5.3.0](https://github.com/ngneat/input-mask/compare/v5.2.0...v5.3.0) (2022-11-05)
 
 
