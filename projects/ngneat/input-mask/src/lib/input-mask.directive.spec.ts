@@ -1,9 +1,5 @@
 import { ApplicationRef, Component, Input, OnInit } from '@angular/core';
-import {
-  UntypedFormControl,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { createComponentFactory, Spectator } from '@ngneat/spectator';
 import { InputMaskModule } from './input-mask.module';
 import { createMask } from './constants';
@@ -21,7 +17,7 @@ import { fakeAsync } from '@angular/core/testing';
   />`,
 })
 class CustomInputComponent implements OnInit {
-  @Input() formControl!: UntypedFormControl;
+  @Input() formControl!: FormControl;
   @Input() inputMask!: InputmaskOptions<any>;
   @Input() placeholder: string | undefined;
   @Input() isAsync = false;
@@ -65,19 +61,19 @@ class TestComponent {
       return new Date(year, month, date);
     },
   });
-  dateFC = new UntypedFormControl('', [Validators.required]);
-  initDateFC = new UntypedFormControl('28/02/1992');
+  dateFC = new FormControl('', [Validators.required]);
+  initDateFC = new FormControl('28/02/1992');
 
   ipAddressMask = createMask({ alias: 'ip' });
-  ipFC = new UntypedFormControl('');
+  ipFC = new FormControl('');
 
-  phoneFC = new UntypedFormControl({ value: '', disabled: true });
+  phoneFC = new FormControl({ value: '', disabled: true });
   phoneMask = createMask('(999) 999-9999');
 
   dynamicMask: InputmaskOptions<unknown> | null = null;
-  dynamicMaskFC = new UntypedFormControl();
+  dynamicMaskFC = new FormControl();
 
-  dateFCCustom = new UntypedFormControl('');
+  dateFCCustom = new FormControl('');
   isAsync = false;
 }
 
@@ -203,7 +199,7 @@ describe('Change detection', () => {
   })
   class ChangeDetectionTestComponent {
     ipAddressMask = createMask({ alias: 'ip' });
-    ipFC = new UntypedFormControl('');
+    ipFC = new FormControl('');
   }
 
   const createComponent = createComponentFactory({

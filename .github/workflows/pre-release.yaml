@@ -17,14 +17,14 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: "16.x"
+          node-version: "12.x"
 
       - name: NPM install, lint, build, and test
         run: |
           npm ci
           npm run lint
           npm run build -- --configuration production
-          npm test -- --no-watch --no-progress --browsers=ChromeHeadlessCI 
+          npm run test:lib:ci
           npm run build:lib
 
       - name: Trigger release
